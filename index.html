@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Communication System Designer | Analog Modulation Selection Tool</title>
+  <meta name="description" content="Intelligent Analog Communication System Designer — configure signal parameters and get AI-style recommendations for optimal modulation technique (AM/FM/PM) with waveform previews and block diagrams.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Hero Header -->
+  <header class="hero" id="hero">
+    <div class="hero-badge">⚡ Analog Communication Project</div>
+    <h1 class="hero-title">
+      Smart Communication<br>
+      <span class="hero-gradient">System Designer</span>
+    </h1>
+    <p class="hero-tagline">Intelligent Modulation Selection for Analog Signal Transmission</p>
+    <div class="hero-divider"></div>
+  </header>
+
+  <main>
+    <!-- ═══════════════ INPUT SECTION ═══════════════ -->
+    <section id="input-section" class="input-section">
+      <h2 class="section-title">
+        <span class="section-icon">⚙️</span>
+        Configure Your System
+      </h2>
+      <p class="section-subtitle">Set your transmission parameters below</p>
+
+      <div class="input-grid">
+
+        <!-- Signal Type -->
+        <div class="input-card glass-card" id="card-signal">
+          <div class="input-header">
+            <span class="input-icon">🎙️</span>
+            <h3>Signal Type</h3>
+          </div>
+          <p class="input-desc">What type of signal will you transmit?</p>
+          <div class="select-wrapper">
+            <select id="signal-type">
+              <option value="voice">🗣️ Voice</option>
+              <option value="music">🎵 Music</option>
+              <option value="radio">📻 Radio Broadcast</option>
+              <option value="telemetry">📊 Telemetry Data</option>
+              <option value="video">📺 Video Signal</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <!-- Available Bandwidth -->
+        <div class="input-card glass-card" id="card-bandwidth">
+          <div class="input-header">
+            <span class="input-icon">📶</span>
+            <h3>Available Bandwidth</h3>
+          </div>
+          <p class="input-desc">How much spectrum bandwidth is available?</p>
+          <div class="slider-container">
+            <input type="range" id="bandwidth" min="0" max="2" step="1" value="1" class="styled-slider">
+            <div class="slider-labels">
+              <span>Narrow</span>
+              <span>Medium</span>
+              <span>Wide</span>
+            </div>
+          </div>
+          <div class="slider-value" id="bandwidth-value">Medium <span class="mono">(10–100 kHz)</span></div>
+        </div>
+
+        <!-- Noise Level -->
+        <div class="input-card glass-card" id="card-noise">
+          <div class="input-header">
+            <span class="input-icon">🔊</span>
+            <h3>Channel Noise Level</h3>
+          </div>
+          <p class="input-desc">Expected noise in the transmission channel</p>
+          <div class="toggle-group" id="noise-group" data-selected="medium">
+            <button class="toggle-btn" data-value="low">Low</button>
+            <button class="toggle-btn active" data-value="medium">Medium</button>
+            <button class="toggle-btn" data-value="high">High</button>
+          </div>
+        </div>
+
+        <!-- Transmission Distance -->
+        <div class="input-card glass-card" id="card-distance">
+          <div class="input-header">
+            <span class="input-icon">📏</span>
+            <h3>Transmission Distance</h3>
+          </div>
+          <p class="input-desc">How far does the signal need to travel?</p>
+          <div class="slider-container">
+            <input type="range" id="distance" min="0" max="2" step="1" value="1" class="styled-slider">
+            <div class="slider-labels">
+              <span>Short</span>
+              <span>Medium</span>
+              <span>Long</span>
+            </div>
+          </div>
+          <div class="slider-value" id="distance-value">Medium <span class="mono">(1–50 km)</span></div>
+        </div>
+
+        <!-- Power Constraints -->
+        <div class="input-card glass-card" id="card-power">
+          <div class="input-header">
+            <span class="input-icon">⚡</span>
+            <h3>Power Constraints</h3>
+          </div>
+          <p class="input-desc">Available transmitter power budget</p>
+          <div class="toggle-group" id="power-group" data-selected="standard">
+            <button class="toggle-btn" data-value="low">Low Power</button>
+            <button class="toggle-btn active" data-value="standard">Standard</button>
+            <button class="toggle-btn" data-value="high">High Power</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Design Button -->
+      <button id="design-btn" class="design-btn">
+        <span class="btn-pulse"></span>
+        <span class="btn-content">
+          <span class="btn-text">Design My System</span>
+          <span class="btn-arrow">→</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- ═══════════════ RESULTS SECTION ═══════════════ -->
+    <section id="results-section" class="results-section hidden">
+
+      <!-- Recommendation Card -->
+      <div id="recommendation-card" class="recommendation-card glass-card">
+        <!-- Populated by app.js -->
+      </div>
+
+      <!-- Block Diagram -->
+      <div class="result-block glass-card anim-target" id="result-diagram">
+        <h2 class="section-title"><span class="section-icon">🔧</span> System Block Diagram</h2>
+        <p class="section-subtitle">Complete transmitter → channel → receiver signal path</p>
+        <div id="block-diagram-container" class="diagram-container"></div>
+      </div>
+
+      <!-- Modulation Comparison Table -->
+      <div class="result-block glass-card anim-target" id="result-comparison">
+        <h2 class="section-title"><span class="section-icon">📊</span> Modulation Comparison</h2>
+        <p class="section-subtitle">Side-by-side comparison of AM, FM, and PM</p>
+        <div id="comparison-table-container" class="table-container"></div>
+      </div>
+
+      <!-- System Performance Prediction -->
+      <div class="result-block glass-card anim-target" id="result-performance">
+        <h2 class="section-title"><span class="section-icon">📈</span> System Performance Prediction</h2>
+        <p class="section-subtitle">Estimated quality metrics for your configuration</p>
+        <div id="performance-container" class="performance-grid"></div>
+      </div>
+
+      <!-- Waveform Preview -->
+      <div class="result-block glass-card anim-target" id="result-waveforms">
+        <h2 class="section-title">
+          <span class="section-icon">〰️</span> Waveform Preview
+          <button id="waveform-toggle" class="waveform-toggle-btn" title="Pause / Play">
+            <span id="waveform-toggle-icon">⏸</span>
+          </button>
+        </h2>
+        <p class="section-subtitle">Animated message, carrier, and modulated signal</p>
+        <div id="waveform-container" class="waveform-container"></div>
+      </div>
+
+      <!-- Analysis: Advantages & Disadvantages -->
+      <div class="result-block glass-card anim-target" id="result-analysis">
+        <h2 class="section-title"><span class="section-icon">🔍</span> Detailed Analysis</h2>
+        <p class="section-subtitle">Why this modulation was recommended</p>
+        <div id="analysis-container" class="analysis-container"></div>
+      </div>
+
+      <!-- Redesign Button -->
+      <button id="redesign-btn" class="design-btn secondary">
+        <span class="btn-content">
+          <span class="btn-arrow">←</span>
+          <span class="btn-text">Modify Parameters</span>
+        </span>
+      </button>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Smart Communication System Designer — Analog Communication Project</p>
+    <p class="footer-sub">Covers AM · FM · PM Modulation Techniques</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="waveforms.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
